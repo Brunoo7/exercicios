@@ -189,6 +189,30 @@ cursor.execute("""
     """)
 
 cursor.execute("""
-    SELECT clientes.nome AS cliente, produtos.nome AS produtos FROM vendas INNER JOIN clientes ON vendas.cliente_id = cliente_id INNER JOIN produtos ON vendas.produto_id = produto_id
+    SELECT clientes.nome AS cliente, produtos.nome AS produtos 
+    FROM vendas INNER JOIN clientes 
+        ON vendas.cliente_id = cliente_id 
+    INNER JOIN produtos 
+        ON vendas.produto_id = produto_id
+    """)
+print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT clientes.nome, vendas.produto_id, produtos.nome
+    FROM clientes
+    LEFT JOIN vendas
+        ON clientes.id = vendas.cliente_id
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    WHERE clientes.id = 1
+    """)
+print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT clientes.nome, vendas.cliente_id
+    FROM clientes
+    LEFT JOIN vendas
+        ON clientes.id = vendas.cliente_id
+    WHERE cliente_id IS NULL;
     """)
 print(cursor.fetchall())
