@@ -216,3 +216,22 @@ cursor.execute("""
     WHERE cliente_id IS NULL;
     """)
 print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT produtos.nome, SUM (vendas.quantidade) AS total
+    FROM vendas
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    GROUP BY produtos.id
+    ORDER BY total DESC
+    LIMIT 3;
+    """)
+print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT SUM (vendas.quantidade * produtos.preco)
+    FROM vendas
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    """)
+print(cursor.fetchone())
