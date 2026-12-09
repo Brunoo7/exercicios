@@ -327,3 +327,14 @@ cursor.execute("""
     """)
 
 print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT produtos.nome, vendas.quantidade * produtos.preco AS total
+    FROM vendas
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    ORDER BY total DESC
+    LIMIT 3;
+    """)
+
+print(cursor.fetchall())
