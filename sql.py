@@ -386,3 +386,13 @@ cursor.execute("""
     """)
 
 print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT vendas.produto_id
+    FROM vendas
+    LEFT JOIN produtos
+        ON vendas.produto_id = produtos.id
+    WHERE vendas.produto_id IS NULL
+    """)
+
+print(cursor.fetchall())
