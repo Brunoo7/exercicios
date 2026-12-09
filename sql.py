@@ -350,3 +350,24 @@ cursor.execute("""
     """)
 
 print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT produtos.nome, 
+    SUM(vendas.quantidade * produtos.preco) AS total
+    FROM vendas
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    GROUP BY produtos.id
+    HAVING total > (
+        SELECT AVG(total)
+        FROM (
+            SELECT SUM(vendas.quantidade * produtos.preco) AS total
+            FROM vendas
+            INNER JOIN produtos
+                ON vendas.produto_id = produtos.id
+            GROUP BY produtos.id
+        )
+    );
+    """)
+
+print(cursor.fetchall())
