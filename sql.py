@@ -329,10 +329,11 @@ cursor.execute("""
 print(cursor.fetchall())
 
 cursor.execute("""
-    SELECT produtos.nome, vendas.quantidade * produtos.preco AS total
+    SELECT produtos.nome, SUM(vendas.quantidade * produtos.preco) AS total
     FROM vendas
     INNER JOIN produtos
         ON vendas.produto_id = produtos.id
+    GROUP BY produtos.id
     ORDER BY total DESC
     LIMIT 3;
     """)
