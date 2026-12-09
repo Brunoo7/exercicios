@@ -315,3 +315,15 @@ cursor.execute("""
     (1, 6, 4, "2026-11-11"),
     (2, 8, 1, "2026-11-12")
     """)
+
+cursor.execute("""
+    SELECT clientes.nome, produtos.nome, vendas.quantidade * produtos.preco AS total
+    FROM vendas
+    INNER JOIN clientes
+        ON vendas.cliente_id = clientes.id
+    INNER JOIN produtos
+        ON vendas.produto_id = produtos.id
+    WHERE total >= 1000
+    """)
+
+print(cursor.fetchall())
