@@ -339,3 +339,14 @@ cursor.execute("""
     """)
 
 print(cursor.fetchall())
+
+cursor.execute("""
+    SELECT clientes.nome, COUNT(vendas.id) AS compras
+    FROM vendas
+    INNER JOIN clientes
+        ON vendas.cliente_id = clientes.id
+    GROUP BY cliente_id
+    HAVING compras > 5
+    """)
+
+print(cursor.fetchall())
