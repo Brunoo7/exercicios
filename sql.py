@@ -317,14 +317,14 @@ cursor.execute("""
     """)
 
 cursor.execute("""
-    SELECT clientes.nome, produtos.nome, SUM(vendas.quantidade * produtos.preco) AS total
+    SELECT clientes.nome, SUM(vendas.quantidade * produtos.preco) AS total
     FROM vendas
     INNER JOIN clientes
         ON vendas.cliente_id = clientes.id
     INNER JOIN produtos
         ON vendas.produto_id = produtos.id
-    GROUP BY clientes.id, produtos.id
-    HAVING total >= 1000
+    GROUP BY clientes.id
+    HAVING total > 1000
     """)
 
 print(cursor.fetchall())
@@ -388,10 +388,10 @@ cursor.execute("""
 print(cursor.fetchall())
 
 cursor.execute("""
-    SELECT vendas.produto_id
-    FROM vendas
-    LEFT JOIN produtos
-        ON vendas.produto_id = produtos.id
+    SELECT produtos.id
+    FROM produtos
+    LEFT JOIN vendas
+        ON produtos.id = vendas.produto_id
     WHERE vendas.produto_id IS NULL
     """)
 
